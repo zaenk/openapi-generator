@@ -112,7 +112,7 @@ public {{>sealed}}class {{classname}}{{#parent}} extends {{{parent}}}{{/parent}}
     this.{{name}} = {{#isNullable}}JsonNullable.of({{/isNullable}}{{#useOptional}}{{^required}}{{^isNullable}}{{^isContainer}}Optional.ofNullable({{/isContainer}}{{/isNullable}}{{/required}}{{/useOptional}}{{name}}{{#isNullable}}){{/isNullable}}{{#useOptional}}{{^required}}{{^isNullable}}{{^isContainer}}){{/isContainer}}{{/isNullable}}{{/required}}{{/useOptional}};
     {{/openApiNullable}}
     {{^openApiNullable}}
-    this.{{name}} = {{name}};
+    this.{{name}} = {{^useBeanValidation}}Objects.requireNonNull({{/useBeanValidation}}{{name}}{{^useBeanValidation}}){{/useBeanValidation}};
     {{/openApiNullable}}
     {{/required}}
     {{/vars}}
@@ -134,7 +134,7 @@ public {{>sealed}}class {{classname}}{{#parent}} extends {{{parent}}}{{/parent}}
       this.{{name}} = {{#isNullable}}JsonNullable.of({{/isNullable}}{{#useOptional}}{{^required}}{{^isNullable}}{{^isContainer}}Optional.ofNullable({{/isContainer}}{{/isNullable}}{{/required}}{{/useOptional}}{{name}}{{#isNullable}}){{/isNullable}}{{#useOptional}}{{^required}}{{^isNullable}}{{^isContainer}}){{/isContainer}}{{/isNullable}}{{/required}}{{/useOptional}};
   {{/openApiNullable}}
   {{^openApiNullable}}
-      this.{{name}} = {{name}};
+      this.{{name}} = {{#required}}{{^useBeanValidation}}Objects.requireNonNull({{/useBeanValidation}}{{/required}}{{name}}{{#required}}{{^useBeanValidation}}){{/useBeanValidation}}{{/required}};
   {{/openApiNullable}}
   {{/vars}}
   }
@@ -149,7 +149,7 @@ public {{>sealed}}class {{classname}}{{#parent}} extends {{{parent}}}{{/parent}}
     this.{{name}} = {{#isNullable}}JsonNullable.of({{/isNullable}}{{#useOptional}}{{^required}}{{^isNullable}}{{^isContainer}}Optional.of{{#optionalAcceptNullable}}Nullable{{/optionalAcceptNullable}}({{/isContainer}}{{/isNullable}}{{/required}}{{/useOptional}}{{name}}{{#isNullable}}){{/isNullable}}{{#useOptional}}{{^required}}{{^isNullable}}{{^isContainer}}){{/isContainer}}{{/isNullable}}{{/required}}{{/useOptional}};
     {{/openApiNullable}}
     {{^openApiNullable}}
-    this.{{name}} = {{name}};
+    this.{{name}} = {{#required}}{{^useBeanValidation}}Objects.requireNonNull({{/useBeanValidation}}{{/required}}{{name}}{{#required}}{{^useBeanValidation}}){{/useBeanValidation}}{{/required}};
     {{/openApiNullable}}
     return this;
   }
@@ -244,7 +244,7 @@ public {{>sealed}}class {{classname}}{{#parent}} extends {{{parent}}}{{/parent}}
   @Deprecated
   {{/deprecated}}
 {{#jackson}}{{^vendorExtensions.x-is-jackson-optional-nullable}}{{>jackson_annotations}}{{/vendorExtensions.x-is-jackson-optional-nullable}}{{/jackson}}  public void {{setter}}({{>nullableAnnotation}}{{>nullableDataType}} {{name}}) {
-    this.{{name}} = {{name}};
+    this.{{name}} = {{#required}}{{^useBeanValidation}}Objects.requireNonNull({{/useBeanValidation}}{{/required}}{{name}}{{#required}}{{^useBeanValidation}}){{/useBeanValidation}}{{/required}};
   }
   {{/lombok.Setter}}
   {{/lombok.Data}}
